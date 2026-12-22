@@ -115,7 +115,7 @@ ChatGPT connector automatically.
 Run focused tests:
 
 ```bash
-python -m unittest tests.test_tradingview_webhook -v
+pytest -q tests/test_tradingview_webhook.py
 ```
 
 Run the repository suite:
