@@ -27,17 +27,17 @@ if barstate.isconfirmed and (longSignal or shortSignal)
     eventId = syminfo.tickerid + ":" + timeframe.period + ":" +
       str.tostring(time_close) + ":" + side
 
-    payload = '{" +
-      '"schema":"ajay.tv.signal.v1",' +
-      '"event_id":"' + eventId + '",' +
-      '"symbol":"' + syminfo.tickerid + '",' +
-      '"timeframe":"' + timeframe.period + '",' +
-      '"side":"' + side + '",' +
-      '"bar_close_ms":' + str.tostring(time_close) + ',' +
-      '"close":' + str.tostring(close, format.mintick) + ',' +
-      '"atr":' + str.tostring(ta.atr(14), format.mintick) + ',' +
-      '"confirmed":true,' +
-      '"script_version":"ajay-tv-1.0.0"' +
-      '}'
+    payload = "{" +
+      "\"schema\":\"ajay.tv.signal.v1\"," +
+      "\"event_id\":\"" + eventId + "\"," +
+      "\"symbol\":\"" + syminfo.tickerid + "\"," +
+      "\"timeframe\":\"" + timeframe.period + "\"," +
+      "\"side\":\"" + side + "\"," +
+      "\"bar_close_ms\":" + str.tostring(time_close) + "," +
+      "\"close\":" + str.tostring(close, format.mintick) + "," +
+      "\"atr\":" + str.tostring(ta.atr(14), format.mintick) + "," +
+      "\"confirmed\":true," +
+      "\"script_version\":\"ajay-tv-1.0.0\"" +
+      "}"
 
     alert(payload, alert.freq_once_per_bar_close)
