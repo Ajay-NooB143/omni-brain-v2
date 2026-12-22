@@ -1,0 +1,43 @@
+//@version=6
+indicator("AJAY TradingView Signal Bridge", overlay=true, max_labels_count=100)
+
+// Signal transport adapter only. Replace the demo conditions below with the
+// confirmed conditions from the reviewed AJAY indicator before enabling alerts.
+// Keep demo mode disabled on production charts.
+enableDemoEmaSignals = input.bool(false, "Enable demo EMA crossover signals")
+fastLength = input.int(9, "Demo fast EMA", minval=1)
+slowLength = input.int(20, "Demo slow EMA", minval=2)
+
+fast = ta.ema(close, fastLength)
+slow = ta.ema(close, slowLength)
+
+demoLong = enableDemoEmaSignals and ta.crossover(fast, slow)
+demoShort = enableDemoEmaSignals and ta.crossunder(fast, slow)
+
+// Integration points for AJAY SMC/HTF/LTF signal conditions.
+// Replace these two assignments with confirmed AJAY signal booleans.
+longSignal = demoLong
+shortSignal = demoShort
+
+plot(fast, "Demo EMA fast", color=color.new(color.teal, 0))
+plot(slow, "Demo EMA slow", color=color.new(color.orange, 0))
+
+if barstate.isconfirmed and (longSignal or shortSignal)
+    side = longSignal ? "BUY" : "SELL"
+    eventId = syminfo.tickerid + ":" + timeframe.period + ":" +
+      str.tostring(time_close) + ":" + side
+
+    payload = '{" +
+      '"schema":"ajay.tv.signal.v1",' +
+      '"event_id":"' + eventId + '",' +
+      '"symbol":"' + syminfo.tickerid + '",' +
+      '"timeframe":"' + timeframe.period + '",' +
+      '"side":"' + side + '",' +
+      '"bar_close_ms":' + str.tostring(time_close) + ',' +
+      '"close":' + str.tostring(close, format.mintick) + ',' +
+      '"atr":' + str.tostring(ta.atr(14), format.mintick) + ',' +
+      '"confirmed":true,' +
+      '"script_version":"ajay-tv-1.0.0"' +
+      '}'
+
+    alert(payload, alert.freq_once_per_bar_close)
