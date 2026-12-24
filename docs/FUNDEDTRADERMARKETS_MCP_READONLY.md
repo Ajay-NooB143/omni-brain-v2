@@ -43,7 +43,7 @@ read-only smoke test before deployment.
 ## Tests
 
 ```sh
-python -m unittest tests.test_ftm_readonly_mcp -v
+python -m unittest discover -s tests -p 'test_ftm_readonly_mcp.py' -v
 ```
 
 No live orders or trading execution are performed by these tests.
