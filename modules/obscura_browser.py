@@ -89,7 +89,7 @@ class ObscuraBrowser:
         self._next_id += 1
         payload = {"jsonrpc": "2.0", "id": request_id, "method": method, "params": dict(params)}
         try:
-            process.stdin.write(json.dumps(payload, separators=(",", ":")) + "\\n")
+            process.stdin.write(json.dumps(payload, separators=(",", ":")) + "\n")
             process.stdin.flush()
             return self._read_response(request_id)
         except OSError as exc:
@@ -99,7 +99,7 @@ class ObscuraBrowser:
         process = self._ensure_started()
         assert process.stdin is not None
         payload = {"jsonrpc": "2.0", "method": method, "params": dict(params)}
-        process.stdin.write(json.dumps(payload, separators=(",", ":")) + "\\n")
+        process.stdin.write(json.dumps(payload, separators=(",", ":")) + "\n")
         process.stdin.flush()
 
     def list_tools(self) -> list[dict[str, Any]]:
